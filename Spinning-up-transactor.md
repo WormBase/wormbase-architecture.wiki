@@ -15,7 +15,7 @@ This will produce the wb-template.json file fro the cloud formation and transact
 
 Go to the Required Tags section of the "AWS Shared Compute and Storage for WormBase: User Guide" (https://docs.google.com/document/d/1ZhvyvQcNxNJlpyxXv9MuL_wONNWwRAhwTHqHDFWWgJ0/edit?ts=56a7c5a2#)
 
-###Add the following to the wb-template.json file
+###Add the following Tags to the properties section of the wb-template.json file
 
 {"Key":"CreatedBy",
       "Value":{"Ref":"AWS::AMI::UserName"},
@@ -29,3 +29,12 @@ Go to the Required Tags section of the "AWS Shared Compute and Storage for WormB
 {"Key":"Description",
       "Value":"This instance is a transactor machine create through Cloud Formation",
       "PropagateAtLaunch":"true"},
+
+###For setting the VPC in the properties section of the wb-template.json
+
+"VPCZoneIdentifier": ["wormbase"],
+
+VPC Settings links to consider: 
+
+https://groups.google.com/forum/#!topic/datomic/5N4XZp4SSwM
+http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-as-group.html
