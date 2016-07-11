@@ -43,6 +43,12 @@ Add the following to parameters section
         "Default": "subnet-a33a2bd5"
     }
 ```
+And Link to MySubnet with the following added to the Properties section:
+
+```
+"SubnetId": {"Ref": "MySubnet"},
+```
+
 VPC Settings links to consider: 
 
 https://groups.google.com/forum/#!topic/datomic/5N4XZp4SSwM
