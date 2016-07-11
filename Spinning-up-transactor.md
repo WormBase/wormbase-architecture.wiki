@@ -18,7 +18,7 @@ Go to the Required Tags section of the "AWS Shared Compute and Storage for WormB
 ###Add the following Tags to the properties section of the wb-template.json file
 ```
 {"Key":"CreatedBy",
-      "Value":{"Ref":"AWS::AMI::UserName"},
+      "Value":{"Ref":"AWS::EC2::UserName"},
       "PropagateAtLaunch":"true"},
 {"Key":"Status",
       "Value":"production",
