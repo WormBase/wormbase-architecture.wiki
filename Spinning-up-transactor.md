@@ -49,6 +49,13 @@ And Link to MySubnet with the following added to the Properties section:
 "SubnetId": {"Ref": "MySubnet"},
 ```
 
+### Adding the following s3 transactor log and cloudwatch settings just before aws-dynamodb-region 
+
+``` 
+"aws-s3-log-bucket-id=transactor-logs",
+"aws-cloudwatch-dimension-value=your-system=wormbase-transactor",
+"aws-cloudwatch-region=us-east-1",
+```
 VPC Settings links to consider: 
 
 https://groups.google.com/forum/#!topic/datomic/5N4XZp4SSwM
