@@ -79,6 +79,8 @@ aws --profile=mrussell ec2 create-security-group --group-name datomic --descript
 aws cloudformation create-change-set --stack-name WBTransactor --cli-input-json wb-template.json --parameters <parameters>
 aws cloudformation describe-change-set --stack-name WBTransactor --change-set-name $CHANGE_SET_NAME_FROM_PREV_CMD
 aws cloudformation execute-change-set --stack-name WBTransactor --change-set-name <change-set-name>
+
+aws cloudformation create-stack --stack-name WBTransactor  --template-body "$(cat wb-transactor.json)" --parameters UserName=<your-username>`
 ```
 ##References
 - https://groups.google.com/forum/#!topic/datomic/5N4XZp4SSwM 
