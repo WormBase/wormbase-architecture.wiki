@@ -56,7 +56,18 @@ And Link to MySubnet with the following added to the Properties section:
 "aws-cloudwatch-dimension-value=your-system=wormbase-transactor",
 "aws-cloudwatch-region=us-east-1",
 ```
-VPC Settings links to consider: 
 
-https://groups.google.com/forum/#!topic/datomic/5N4XZp4SSwM
-http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-as-group.html
+##Create roles commands
+```
+aws iam create-role --role-name datomic-aws-peer --assume-role-policy-document=file://./assume-role-policy.json`
+
+aws iam put-role-policy --role-name datomic-aws-peer --policy-name wormbase-peer --policy-document=file://./wormbase-peer.json`
+
+aws iam create-role --role-name datomic-aws-transactor --assume-role-policy-document=file://./assume-role-policy.json
+
+aws iam put-role-policy --role-name datomic-aws-transactor --policy-name wormbase-transactor --policy-document=file://./wormbase-transactor.json
+```
+
+##References
+- https://groups.google.com/forum/#!topic/datomic/5N4XZp4SSwM 
+- http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-as-group.html
