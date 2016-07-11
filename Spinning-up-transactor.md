@@ -80,7 +80,7 @@ aws cloudformation create-change-set --stack-name WBTransactor --cli-input-json 
 aws cloudformation describe-change-set --stack-name WBTransactor --change-set-name $CHANGE_SET_NAME_FROM_PREV_CMD
 aws cloudformation execute-change-set --stack-name WBTransactor --change-set-name <change-set-name>
 
-aws cloudformation create-stack --stack-name WBTransactor  --template-body "$(cat wb-transactor.json)" --parameters UserName=<your-username>`
+aws cloudformation create-stack --stack-name WBTransactor  --template-body "$(cat $PWD/wb-template.json)" --parameters ParameterKey=UserName,ParameterValue==<your-username>
 ```
 ##References
 - https://groups.google.com/forum/#!topic/datomic/5N4XZp4SSwM 
