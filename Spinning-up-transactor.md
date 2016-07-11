@@ -68,6 +68,11 @@ aws iam create-role --role-name datomic-aws-transactor --assume-role-policy-docu
 aws iam put-role-policy --role-name datomic-aws-transactor --policy-name wormbase-transactor --policy-document=file://./wormbase-transactor.json
 ```
 
+##Create security group
+
+```
+aws --profile=mrussell ec2 create-security-group --group-name datomic --description "SG for Datomic transactor" --vpc-id vpc-8e0087e9
+```
 ##References
 - https://groups.google.com/forum/#!topic/datomic/5N4XZp4SSwM 
 - http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-as-group.html
