@@ -77,7 +77,7 @@ aws --profile=mrussell ec2 create-security-group --group-name datomic --descript
 ##Create change-set
 ```
 aws cloudformation create-change-set --stack-name WBTransactor --cli-input-json wb-template.json
-aws cloudformation describe-change-set --stack-name WBTransactor --change-set-name $CHANGE_SET_NAME_FROM_PREV_CMD`
+aws cloudformation describe-change-set --stack-name WBTransactor --change-set-name $CHANGE_SET_NAME_FROM_PREV_CMD
 aws cloudformation execute-change-set --stack-name WBTransactor --change-set-name <change-set-name>
 ```
 ##References
