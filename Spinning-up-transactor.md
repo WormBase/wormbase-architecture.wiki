@@ -34,6 +34,15 @@ Go to the Required Tags section of the "AWS Shared Compute and Storage for WormB
 
 "VPCZoneIdentifier": ["wormbase"],
 
+### Specifying VPC
+Add the following to parameters section
+
+"MySubnet": {
+        "Description" : "My subnet from my VPC",
+        "Type": "String",
+        "Default": "subnet-a33a2bd5"
+    }
+
 VPC Settings links to consider: 
 
 https://groups.google.com/forum/#!topic/datomic/5N4XZp4SSwM
