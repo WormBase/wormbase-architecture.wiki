@@ -85,3 +85,8 @@ aws cloudformation create-stack --stack-name WBTransactor  --template-body "$(ca
 ##References
 - https://groups.google.com/forum/#!topic/datomic/5N4XZp4SSwM 
 - http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-as-group.html
+
+###Updating transactor
+```sh
+cf update-stack --stack-name WBTransactor --template-body=$(cat wb-cf-ensure.template.json)
+```
