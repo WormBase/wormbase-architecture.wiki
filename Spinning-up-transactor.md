@@ -88,8 +88,14 @@ aws cloudformation create-stack --stack-name WBTransactor  --template-body "$(ca
 
 ###Updating transactor
 ```sh
+alias cf="aws --profile=$USER cloudformation"
+```
+
+```sh
 cf update-stack --stack-name WBTransactor --template-body=$(cat wb-cf-ensure.template.json)
 ```
 
 ## After restoring db
+```
 cf update-stack --stack-name WBTransactor --use-previous-template
+```
