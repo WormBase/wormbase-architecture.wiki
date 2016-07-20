@@ -86,6 +86,12 @@ aws cloudformation create-stack --stack-name WBTransactor  --template-body "$(ca
 - https://groups.google.com/forum/#!topic/datomic/5N4XZp4SSwM 
 - http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-as-group.html
 
+##Create initial stack
+```
+bin/datomic create-cf-stack --stack-name "WBTransactor" --region "us-east-1" --template-file "wb-cf-ensure.template.json"
+```
+
+
 ###Updating transactor
 ```sh
 alias cf="aws --profile=$USER cloudformation"
