@@ -92,7 +92,7 @@ alias cf="aws --profile=$USER cloudformation"
 ```
 
 ```sh
-cf update-stack --stack-name WBTransactor --template-body=$(cat wb-cf-ensure.template.json)
+cf update-stack --stack-name WBTransactor --template-body "$(cat wb-cf-ensure.template.json)"
 ```
 
 ## After restoring db
