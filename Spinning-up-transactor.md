@@ -93,6 +93,9 @@ bin/datomic create-cf-stack --stack-name "WBTransactor" --region "us-east-1" --t
 
 
 ###Updating transactor
+In the alias below, $USER should be the profile name you used to configure the AWS Command Line Interface
+(i.e the profile you supplied when running `aws configure`)
+
 ```sh
 alias cf="aws --profile=$USER cloudformation"
 ```
@@ -102,6 +105,7 @@ cf update-stack --stack-name WBTransactor --template-body "$(cat wb-cf-ensure.te
 ```
 
 ## After restoring db
+TBD: Figure out how to apply a no-op update (Set the AutoScalingGroup's `DesiredCapacity` to 0 and back to 2?)
 ```
 cf update-stack --stack-name WBTransactor --use-previous-template
 ```
