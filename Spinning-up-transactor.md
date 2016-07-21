@@ -106,6 +106,3 @@ cf update-stack --stack-name WBTransactor --template-body "$(cat wb-cf-ensure.te
 
 ## After restoring db
 TBD: Figure out how to apply a no-op update (Set the AutoScalingGroup's `DesiredCapacity` to 0 and back to 2?)
-```
-cf update-stack --stack-name WBTransactor --use-previous-template
-```
