@@ -3,7 +3,11 @@ All work is to be done on the migration machine. These instructions will go thro
 ## Create new DynamoDB table
 From Datomic pro
 ```bash
-bin/datomic create-dynamodb-system --region us-east-1 WS255 300 1500
+bin/datomic create-dynamodb-system \
+    --region us-east-1 \
+    --table-name WS255 \ 
+    --read-capacity 300 \
+    --write-capacity 1500
 ```
 
 ## Create transactor
