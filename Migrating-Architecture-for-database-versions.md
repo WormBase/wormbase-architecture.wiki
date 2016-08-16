@@ -1,0 +1,12 @@
+All work is to be done on the migration machine. These instructions will go through restoring the database to DynamoDB, setting up the development transactor and to change the production transactors to point to the new DynamoDB table.
+
+## Create new DynamoDB table
+From Datomic pro
+```bash
+bin/datomic create-dynamodb-system --region us-east-1 WS255 300 1500
+```
+
+## Create transactor
+
+# Restore table to DynamoDB table
+
