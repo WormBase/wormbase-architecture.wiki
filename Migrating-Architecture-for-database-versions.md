@@ -17,7 +17,7 @@ bin/datomic create-dynamodb-system \
 # Restore table to DynamoDB table
 Change aws-dynamodb-table=<tablename> in wb-cf-ensure.json 
 
-
+bin/datomic -Xmx10g -Xms10g restore-db --from-backup-uri file:///wormbase/datomic-db-backup/2016-08-15/WS255/ --to-db-uri datomic:ddb://us-east-1/WS255/wormbase
 
 ## Rolling update the production transactors
 ```bash
