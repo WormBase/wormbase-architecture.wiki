@@ -20,5 +20,5 @@ Change aws-dynamodb-table=<tablename> in wb-cf-ensure.json
 ## Rolling update the production transactors
 ```bash
 alias cf="aws --profile=awright cloudformation"
-f update-stack --stack-name WBTransactor --template-body "$(cat wb-cf-ensure.template.json)"
+cf update-stack --stack-name WBTransactor --template-body "$(cat wb-cf-ensure.template.json)"
 ```bash
