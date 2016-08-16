@@ -17,6 +17,8 @@ bin/datomic create-dynamodb-system \
 # Restore table to DynamoDB table
 Change aws-dynamodb-table=<tablename> in wb-cf-ensure.json 
 
+
+
 ## Rolling update the production transactors
 ```bash
 alias cf="aws --profile=awright cloudformation"
