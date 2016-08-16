@@ -13,4 +13,4 @@ bin/datomic create-dynamodb-system \
 ## Create transactor
 
 # Restore table to DynamoDB table
-
+Change aws-dynamodb-table=<tablename> in wb-cf-ensure.json 
