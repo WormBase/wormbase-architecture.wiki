@@ -106,3 +106,9 @@ cf update-stack --stack-name WBTransactor --template-body "$(cat wb-cf-ensure.te
 
 ## After restoring db
 TBD: Figure out how to apply a no-op update (Set the AutoScalingGroup's `DesiredCapacity` to 0 and back to 2?)
+
+## Creating Stack
+
+```bash
+cf create-stack --stack-name WBTransactor --template-body file:///home/ec2-user/git/wormbase-architecture/transactor/wb-cf-ensured.json --parameters "ParameterKey=UserName,ParameterValue=awright" "ParameterKey=WormbaseDataVersion,ParameterValue=WS255" "ParameterKey=DatomicLicenseKey,ParameterValue=$(cat /home/ec2-user/datomic-pro/wormbase-license-key)"
+```
