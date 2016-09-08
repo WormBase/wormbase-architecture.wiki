@@ -63,7 +63,7 @@ The stack was created the _very first_ time using the datomic tools' _create-cf-
 
 ### Creating a new stack
 
-Asumming this repoitory is checkout to the home directory of the `ec2-user`
+Asuming this repository is checked-out to the home directory of the current user:
 ```bash
 aws s3 cp s3://wormbase/datomic-pro/license.key wb-datomic-pro-license.key
 LK=$(cat wb-datomic-pro-license.key)
