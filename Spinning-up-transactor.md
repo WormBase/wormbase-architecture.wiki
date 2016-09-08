@@ -11,6 +11,8 @@ The CloudFormation configuration used by this transactor setup is based upon the
   * Specification of a VPC
   * Ability to update an existing stack (cfn-init,cfn-hup and cfn-signal commands from CloudFormation:Init)
 
+Please note the following: #5 
+
 ## AWS CLI usage
 In the alias below, $USER should be the profile name you used to configure the AWS Command Line Interface
 (i.e the profile you supplied when running `aws configure`)
