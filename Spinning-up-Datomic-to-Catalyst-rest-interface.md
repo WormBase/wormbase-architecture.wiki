@@ -1,0 +1,1 @@
+#currently choosing technology and deciding on requirements
