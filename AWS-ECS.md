@@ -39,4 +39,7 @@ docker tag wormbase/datomic-to-catalyst:0.0.1-33-g24620be https://<your-account>
 ```bash
 docker push <your-account>.dkr.ecr.us-east-1.amazonaws.com/wormbase:<version or latest>
 ```
-
+##List images
+```bash
+aws --profile $USER ecr list-images --repository-name wormbase/datomic-to-catalyst
+```
