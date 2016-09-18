@@ -36,7 +36,9 @@ Run this command to authenticate with ECR.
 
 ##Put tag on ECS (does not cp image into the repo)
 ```bash
-docker tag wormbase/datomic-to-catalyst:0.0.1-33-g24620be https://<your-account>.dkr.ecr.us-east-1.amazonaws.com/wormbase/datomic-to-catalyst:latest
+WB_AWS_ACCOUNT_NUM=
+VERSION="0.0.1-$(git describe)"
+docker tag wormbase/datomic-to-catalyst:0.0.1-${VERSION} ${WB_AWS_ACCOUNT_NUM}.dkr.ecr.us-east-1.amazonaws.com/wormbase/datomic-to-catalyst:${VERSION}
 ```
 ##Push to ECS
 ```bash
