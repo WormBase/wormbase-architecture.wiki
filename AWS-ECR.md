@@ -40,7 +40,7 @@ Run this command to authenticate with ECR.
 ## Tagging the image
 ```bash
 WB_AWS_ACCOUNT_NUM=
-VERSION="0.0.1-$(git describe)"  # or use "latest" if you're sure you want that.
+VERSION=$(git describe)  # or use "latest" if you're sure you want that.
 docker tag \
     wormbase/datomic-to-catalyst:${VERSION}
     ${WB_AWS_ACCOUNT_NUM}.dkr.ecr.us-east-1.amazonaws.com/wormbase/datomic-to-catalyst:${VERSION}
