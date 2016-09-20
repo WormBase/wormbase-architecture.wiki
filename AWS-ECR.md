@@ -60,3 +60,7 @@ docker pull ${WB_AWS_ACCOUNT_NUM}.dkr.ecr.us-east-1.amazonaws.com/wormbase/datom
 ```
 
 [1]: http://docs.aws.amazon.com/AmazonECR/latest/userguide/ECR_GetStarted.html
+
+##Allowing EB instance access to ECR
+
+To do this you will need to add policy `AmazonEC2ContainerRegistryReadOnly` to the `aws-elasticbeanstalk-ec2-role`
