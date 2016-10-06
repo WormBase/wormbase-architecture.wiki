@@ -1,0 +1,45 @@
+## Motivation
+The WormBase datomic database uses DynamoDB, hosted on AWS.
+
+For purposes such as testing (or simply when not wanting to incur AWS costs), 
+it's possible to run the WormBase (or any other) database locally using `DynamoDBLocal` 
+
+## Setting up DynamoDB Local
+
+After following the [official documentation][1], the server can be started with the following command:
+
+cd /wormbase/dynamodb-local
+nohup java -Djava.library.path=./DynamoDBLocal_lib \
+           -jar DynamoDBLocal.jar -sharedDb &
+
+The following commands are run to create the dynamodb table, which houses the datomic databases:
+
+```bash
+source ~/.aws.env # source the AWS credentials and sets the profile to use
+aws dynamodb create-table \
+    --table-name datomic-dbs \
+    --attribute-definitions AttributeName=id,AttributeType="S" \
+    --key-schema KeyType="HASH",AttributeName="id" \
+    --endpoint http://localhost:8000 \
+    --provisioned-throughput ReadCapacityUnits=5,WriteCapacityUnits=5
+```
+
+Now we can restore the WormBase database into this storage with the usual datomic commands.
+Assuming you have downloaded and extracted a version of datomic-pro to `$HOME/datomic-pro`:
+
+```bash
+# Get a the version of the WormBase database for loading.
+# You'll need approx. 22 GB of space free.
+s3 cp s3://wormbase/db-migration/WS255/WS255.tar.xz /tmp/.
+mkdir -p ~/datomic-db-backups
+pushd ~/datomic-db-backups
+tar xf /tmp/WS255.tar.xz .d
+popd
+cd ~/datomic-pro
+./bin/datomic restore-db \
+   file://${HOME}/datomic-db-backups/WS255
+   datomic:ddb-local://localhost:8000/datomic-dbs/WS255
+```
+
+
+[1]: http://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DynamoDBLocal.html
