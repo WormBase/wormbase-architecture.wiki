@@ -60,7 +60,7 @@ docker exec -i -t "${app-name-or-id}" /bin/sh
 ```
 
 Once you have a prompt in the container, the following command will
-display the container's IP address:
+display the container's IP address (instruction taken from the following [article][2]):
 
 ```bash
 netstat -nr | grep '^0\.0\.0\.0' | awk '{print $2}'
@@ -76,3 +76,4 @@ aws-dynamodb-override-endpoint=localhost:8000
 ```
 
 [1]: http://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DynamoDBLocal.html
+[2]: http://blog.michaelhamrah.com/2014/06/accessing-the-docker-host-server-within-a-container/
