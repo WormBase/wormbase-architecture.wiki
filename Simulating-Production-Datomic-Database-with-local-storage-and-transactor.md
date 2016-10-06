@@ -41,5 +41,38 @@ cd ~/datomic-pro
    datomic:ddb-local://localhost:8000/datomic-dbs/WS255
 ```
 
+## Working with Docker
+
+When you've got an application running docker, 
+it needs to communicate with both the transactor and storage back-end,
+both of which are atypically set to run on the host.
+In order to enable these processes to communicate together,
+you'll need to:
+
+  * Find out the address of the docker application container
+  * Use this address when configuring the transactor and storage engine
+
+To find out the address of your docker container, do:
+
+```bash
+# for "apline" based in images, only the "sh" shell is available
+docker exec -i -t "${app-name-or-id}" /bin/sh
+```
+
+Once you have a prompt in the container, the following command will
+display the container's IP address:
+
+```bash
+netstat -nr | grep '^0\.0\.0\.0' | awk '{print $2}'
+```
+Assuming the container address is for example `172.17.0.1`,
+add or change the properties file used to start the transactor to contain:
+
+```ini
+protocol=ddb-local
+host=172.17.0.1
+aws-dynamodb-table=datomic-dbs
+aws-dynamodb-override-endpoint=localhost:8000
+```
 
 [1]: http://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DynamoDBLocal.html
