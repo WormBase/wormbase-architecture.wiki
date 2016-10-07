@@ -75,5 +75,14 @@ aws-dynamodb-table=datomic-dbs
 aws-dynamodb-override-endpoint=localhost:8000
 ```
 
+When referencing the storage URI in application configuration,
+you'll need to update it to use the Docker ip, for example,
+in a `.ebextensions/.config` file, you'd need to specify:
+```yaml
+options_settings:
+    option_name: DB_URI
+    value: datomic:ddb-local://172.17.0.1:8000/datomic-dbs/my-db-name
+```
+
 [1]: http://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DynamoDBLocal.html
 [2]: http://blog.michaelhamrah.com/2014/06/accessing-the-docker-host-server-within-a-container/
