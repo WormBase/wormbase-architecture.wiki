@@ -1,4 +1,4 @@
-#AWS ECR 
+# AWS ECR 
 
 ECS = Elastic Container Repository - a sub-service of Elastic Container Service (ECS)
 
@@ -6,12 +6,13 @@ We use ECR to store docker images.
 Images are stored in a private repository, because we are using datomic-pro (proprietary). 
 
 The commands here are based on and closely follow the [official getting started guide][1]
+First, ensure you've setup [aws credentials][2].
 
 ## Creating an image repository
 
 ```bash
 REPO_NAME="wormbase/datomic-to-catalyst" # for example
-aws --profile $USER ecr create-repository --repository-name ${REPO_NAME}
+aws ecr create-repository --repository-name ${REPO_NAME}
 ```
 Example output:
 ```
@@ -27,7 +28,7 @@ Example output:
 
 ## Generating the `docker login` command
 ```bash
-aws --profile $USER ecr get-login
+aws ecr get-login
 ```
 This will print out the `docker login` command for connecting your local docker daemon to ECS
 
@@ -51,7 +52,7 @@ docker push ${WB_AWS_ACCOUNT_NUM}.dkr.ecr.us-east-1.amazonaws.com/wormbase/datom
 ```
 ## Listing images
 ```bash
-aws --profile $USER ecr list-images --repository-name wormbase/datomic-to-catalyst
+aws ecr list-images --repository-name wormbase/datomic-to-catalyst
 ```
 
 ## Pulling the image
@@ -59,8 +60,10 @@ aws --profile $USER ecr list-images --repository-name wormbase/datomic-to-cataly
 docker pull ${WB_AWS_ACCOUNT_NUM}.dkr.ecr.us-east-1.amazonaws.com/wormbase/datomic-to-catalyst:${VERSION}
 ```
 
-[1]: http://docs.aws.amazon.com/AmazonECR/latest/userguide/ECR_GetStarted.html
-
-##Allowing EB instance access to ECR
+## Allowing EB instance access to ECR
 
 To do this you will need to add policy `AmazonEC2ContainerRegistryReadOnly` to the `aws-elasticbeanstalk-ec2-role`
+
+
+[1]: http://docs.aws.amazon.com/AmazonECR/latest/userguide/ECR_GetStarted.html
+[2]: /WormBase/wormbase-architecture/wiki/AWS-Credentials
