@@ -1,5 +1,7 @@
 All work is to be done on the migration machine. These instructions will go through restoring the database to DynamoDB, setting up the development transactor and to change the production transactors to point to the new DynamoDB table.
 
+First, ensure you've set your [aws credentials][1].
+
 ## Create new DynamoDB table
 From Datomic pro
 ```bash
@@ -21,6 +23,8 @@ bin/datomic -Xmx10g -Xms10g restore-db --from-backup-uri file:///wormbase/datomi
 
 ## Rolling update the production transactors
 ```bash
-alias cf="aws --profile=awright cloudformation"
+alias cf="aws cloudformation"
 cf update-stack --stack-name WBTransactor --template-body "$(cat wb-cf-ensure.template.json)"
 ```bash
+
+[1]: /WormBase/wormbase-architecture/wiki/AWS-Credentials
