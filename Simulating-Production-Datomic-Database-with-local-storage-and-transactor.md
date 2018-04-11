@@ -33,7 +33,7 @@ Assuming you have downloaded and extracted a version of datomic-pro to `$HOME/da
 s3 cp s3://wormbase/db-migration/WS255/WS255.tar.xz /tmp/.
 mkdir -p ~/datomic-db-backups
 pushd ~/datomic-db-backups
-tar xf /tmp/WS255.tar.xz .d
+tar xf /tmp/WS255.tar.xz .
 popd
 cd ~/datomic-pro
 ./bin/datomic restore-db \
