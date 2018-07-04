@@ -8,14 +8,20 @@ it's possible to run the WormBase (or any other) database locally using `DynamoD
 
 After following the [official documentation][1], the server can be started with the following command:
 
+In a new terminal:
+```bash
 cd /wormbase/dynamodb-local
-nohup java -Djava.library.path=./DynamoDBLocal_lib \
-           -jar DynamoDBLocal.jar -sharedDb &
-
+java -Djava.library.path=./DynamoDBLocal_lib -jar DynamoDBLocal.jar -sharedDb 
+```
 The following commands are run to create the dynamodb table, which houses the datomic databases:
 
 ```bash
-source ~/.aws.env # source the AWS credentials and sets the profile to use
+# Set some bogus AWS credentials for use with local service.
+AWS_PROFILE="mctester"
+AWS_DEFAULT_REGION="us-east-1"
+AWS_SECRET_ACCESS_KEY="blahadfgdgfwsgfdsdF"
+AWS_ACCSES_KEY_ID="foobararalofsdfsdf"
+# note these credentials are should be bogus  
 aws dynamodb create-table \
     --table-name datomic-dbs \
     --attribute-definitions AttributeName=id,AttributeType="S" \
