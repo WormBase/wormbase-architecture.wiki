@@ -31,7 +31,8 @@ aws dynamodb create-table \
 ```
 
 Now we can restore the WormBase database into this storage with the usual datomic commands.
-Assuming you have downloaded and extracted a version of datomic-pro to `$HOME/datomic-pro`:
+Assuming you have downloaded and extracted a version of datomic-pro to `$HOME/datomic-pro`.
+In a new terminal (with your *real* AWS credentials defined):
 
 ```bash
 # Get a the version of the WormBase database for loading.
