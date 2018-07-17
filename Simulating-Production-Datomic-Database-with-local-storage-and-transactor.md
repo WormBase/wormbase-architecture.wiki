@@ -37,7 +37,7 @@ In a new terminal (with your *real* AWS credentials defined):
 ```bash
 # Get a the version of the WormBase database for loading.
 # You'll need approx. 22 GB of space free.
-s3 cp s3://wormbase/db-migration/WS255/WS255.tar.xz /tmp/.
+aws s3 cp s3://wormbase/db-migration/WS266.tar.xz /tmp/.
 mkdir -p ~/datomic-db-backups
 pushd ~/datomic-db-backups
 tar xf /tmp/WS255.tar.xz .
