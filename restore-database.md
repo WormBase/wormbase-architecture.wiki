@@ -16,6 +16,6 @@ bin/datomic restore-db --from-backup-uri file:///mnt/datomic-backup/WS271.tar.xz
 ### rsync (example)
 
 ```bash
-rsync -zarch WS273 wb-dating:/homw/awright/WS273
+rsync -zarch WS273 wb-dating:/homw/awright
 ```
 ```
