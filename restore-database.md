@@ -18,6 +18,7 @@ bin/datomic restore-db --from-backup-uri file:///mnt/datomic-backup/WS271.tar.xz
 ```bash
 aws s3 cp s3://wormbase/db-migration/homology-db.tar.xz homology-db.tar.xz
 tar -xf homology-db.tar.xz
+cd /usr/local/src/datomic-pro/datomic-pro-0.9.5703
 bin/datomic restore-db --from-backup-uri file:///home/awright/homol-db.tar.xz/ --to-db-uri datomic:ddb://us-east-1/WS271/wormbase-homol
 
 ### rsync (example)
