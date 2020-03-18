@@ -2,11 +2,11 @@
 The WormBase datomic database uses DynamoDB, hosted on AWS.
 
 For purposes such as testing (or simply when not wanting to incur AWS costs), 
-it's possible to run the WormBase (or any other) database locally using `DynamoDBLocal` 
+it's possible to run the WormBase "WS\d+" release database (or any other datomic database) locally, using `DynamoDBLocal` 
 
 ## Setting up DynamoDB Local
 
-After following the [official documentation][1], the server can be started with the following command:
+After following the [official documentation][1], the DDB local server can be started with the following command:
 
 In a new terminal:
 ```bash
