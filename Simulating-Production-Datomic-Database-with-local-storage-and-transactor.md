@@ -13,7 +13,9 @@ In a new terminal:
 cd /wormbase/dynamodb-local
 java -Djava.library.path=./DynamoDBLocal_lib -jar DynamoDBLocal.jar -sharedDb 
 ```
-The following commands are run to create the dynamodb table, which houses the datomic databases:
+The following commands are run to create the dynamodb table, which houses the datomic databases.
+
+_**Specifying the `--endpoint` parameter is critical, else this command will attempt to be create the table in the real DynamoDB AWS service.**_
 
 ```bash
 # Set some bogus AWS credentials for use with local service.
@@ -21,9 +23,10 @@ AWS_PROFILE="mctester"
 AWS_DEFAULT_REGION="us-east-1"
 AWS_SECRET_ACCESS_KEY="blahadfgdgfwsgfdsdF"
 AWS_ACCSES_KEY_ID="foobararalofsdfsdf"
-# note these credentials are should be bogus  
+MyDDBTableName="TableNameHere"
+# note these credentials are_ should be _bogus  
 aws dynamodb create-table \
-    --table-name datomic-dbs \
+    --table-name $MyDDBTableName \
     --attribute-definitions AttributeName=id,AttributeType="S" \
     --key-schema KeyType="HASH",AttributeName="id" \
     --endpoint http://localhost:8000 \
@@ -47,6 +50,19 @@ cd ~/datomic-pro
    file://${HOME}/datomic-db-backups/WS255
    datomic:ddb-local://localhost:8000/datomic-dbs/WS255
 ```
+
+## Running a local datomic transactor with DynamoDB local
+Alter the configuration file used to start the transactor (typically, a copy of `samples/config/ddb-transactor-template.properties` from a unpacked datomic-pro distribution).
+
+The variables are required to be set. The value of `aws-dynamodb-table` should match the name of the table you create with the `aws dynamodb create-table` command.
+Setting the `aws-dynamodb-override-endpoint` is particularly important, otherwise datomic will look for and use a table of the same name in the AWS DynamoDB service.
+ 
+```ini
+protocol=ddb-local
+aws-dynamodb-table=MyDDBTableName
+aws-dynamodb-override-endpoint=localhost:8000
+```
+
 
 ## Working with Docker
 
