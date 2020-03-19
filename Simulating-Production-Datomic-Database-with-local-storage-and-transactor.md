@@ -24,7 +24,7 @@ AWS_DEFAULT_REGION="us-east-1"
 AWS_SECRET_ACCESS_KEY="blahadfgdgfwsgfdsdF"
 AWS_ACCSES_KEY_ID="foobararalofsdfsdf"
 MyDDBTableName="TableNameHere"
-# note these credentials are_ should be _bogus  
+# note these credentials are fictitious, which is intentional  
 aws dynamodb create-table \
     --table-name $MyDDBTableName \
     --attribute-definitions AttributeName=id,AttributeType="S" \
