@@ -15,7 +15,7 @@ java -Djava.library.path=./DynamoDBLocal_lib -jar DynamoDBLocal.jar -sharedDb
 ```
 The following commands are run to create the dynamodb table, which houses the datomic databases.
 
-_**Specifying the `--endpoint` parameter is critical, else this command will attempt to be create the table in the real DynamoDB AWS service.**_
+_**Specifying the `--endpoint` parameter is important, otherwise this command attempts to create the table in the real DynamoDB AWS service (although, this should fail due to the use of non-valid credentials).**_
 
 ```bash
 # Set some bogus AWS credentials for use with local service.
