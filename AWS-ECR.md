@@ -27,16 +27,16 @@ Example output:
 ```
 
 ## Generating the `docker login` command
+To get a password to authenticate to ECR:
 ```bash
-aws ecr get-login
+aws ecr get-login-password
 ```
-This will print out the `docker login` command for connecting your local docker daemon to ECS
+This will print out the password to be used with the `docker login` command for connecting your local docker daemon to ECS
 
-Example output:
+Run the following command to authenticate with ECR (example):
 ```
-docker login -u AWS -p $BASE64_CREDENTIALS -e none https://<your-account>.dkr.ecr.us-east-1.amazonaws.com
+docker login -u AWS -p $BASE64_CREDENTIALS https://<your-account>.dkr.ecr.us-east-1.amazonaws.com
 ```
-Run this command to authenticate with ECR.
 
 ## Tagging the image
 ```bash
