@@ -4,7 +4,7 @@
 
 ```bash
 aws s3 cp s3://wormbase/db-migration/WS271.tar.xz WS271.tar.xz
-tar -xf WS271.tar.gz
+tar -xf WS271.tar.xz
 ```
 ## restore main db
 

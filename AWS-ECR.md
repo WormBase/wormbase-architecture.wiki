@@ -1,6 +1,6 @@
 # AWS ECR 
 
-ECS = Elastic Container Repository - a sub-service of Elastic Container Service (ECS)
+ECR = Elastic Container Repository - a sub-service of Elastic Container Service (ECS)
 
 We use ECR to store docker images. 
 Images are stored in a private repository, because we are using datomic-pro (proprietary). 
